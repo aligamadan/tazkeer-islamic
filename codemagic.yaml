@@ -1,7 +1,6 @@
 workflows:
   android-release-build:
     name: Build Signed Release APK
-    instance_type: linux_x2
     max_build_duration: 30
     environment:
       vars:
@@ -24,4 +23,3 @@ workflows:
     artifacts:
       - app/build/outputs/apk/release/*.apk
       - /tmp/my-upload-key.jks
-
