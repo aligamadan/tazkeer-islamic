@@ -9,6 +9,8 @@ workflows:
         KEY_ALIAS: upload
         KEY_PASSWORD: Password123
     scripts:
+      - name: Setup Gradle 9.3.1 Wrapper
+        script: gradle wrapper --gradle-version 9.3.1
       - name: Generate Keystore
         script: |
           keytool -genkeypair -v -storetype PKCS12 \
@@ -19,7 +21,7 @@ workflows:
             -keypass $KEY_PASSWORD \
             -dname "CN=Tazkeer, OU=Dev, O=TazkeerApp, L=Cairo, S=Cairo, C=EG"
       - name: Build Signed Release APK
-        script: gradle assembleRelease
+        script: ./gradlew assembleRelease
     artifacts:
       - app/build/outputs/apk/release/*.apk
       - /tmp/my-upload-key.jks
