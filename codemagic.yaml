@@ -1,0 +1,12 @@
+workflows:
+  android-apk-build:
+    name: Build Android APK
+    instance_type: linux_x2
+    max_build_duration: 30
+    scripts:
+      - name: Grant execute permission for gradlew
+        script: chmod +x gradlew
+      - name: Build Debug APK
+        script: ./gradlew assembleDebug
+    artifacts:
+      - app/build/outputs/**/*.apk
